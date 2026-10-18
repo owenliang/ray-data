@@ -10,14 +10,13 @@
 ## 启动
 
 ```powershell
-$env:RAY_DASHBOARD_ADDRESS = "<Job 网关>"; $env:RAY_TOKEN = "<Token>"
+# 网关与 OSS 凭证集中在项目根 .env（复制 .env.example 填写）；手动 export 的同名环境变量优先
 # 集群准备，单独提交一次：全节点装依赖、Driver 在 NAS 上准备人脸模型和表格数据（已存在就跳过）；集群扩容后重跑
 python submit_data_job.py --demo bootstrap
 
 python submit_data_job.py --demo raydata-tabular --tabular-out-dir /nas/data/ray-data-demo/raydata
 python submit_data_job.py --demo daft-tabular    --tabular-out-dir /nas/data/ray-data-demo/daft
 
-$env:AWS_ACCESS_KEY_ID = "<AK>"; $env:AWS_SECRET_ACCESS_KEY = "<SK>"
 python submit_data_job.py --demo raydata-multimodal --multimodal-input s3://rayoss-data/videos/ --multimodal-output s3://rayoss-data/masked/raydata/
 python submit_data_job.py --demo daft-multimodal    --multimodal-input s3://rayoss-data/videos/ --multimodal-output s3://rayoss-data/masked/daft/
 ```

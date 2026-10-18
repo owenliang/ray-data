@@ -3,10 +3,13 @@ import sys
 import time
 import argparse
 
+from dotenv import load_dotenv
 from ray.job_submission import JobStatus, JobSubmissionClient
 
 THIS_DIR = os.path.dirname(os.path.abspath(__file__))
 JOBS_DIR = os.path.join(THIS_DIR, "jobs")
+
+load_dotenv(os.path.join(THIS_DIR, ".env"))
 
 ENTRIES = {
     "bootstrap": "bootstrap.py",
